@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然拼讀 短 a /æ/ CVC 小故事 10 篇</title>
+<style>
+  :root {
+    --sky: #e8f5ff;
+    --card: #ffffff;
+    --ink: #1d2b4a;
+    --soft: #5b6b8c;
+    --sun: #ffd23f;
+    --sun-deep: #f2b705;
+    --coral: #ff5d5d;
+    --mint: #2fbf8f;
+    --line: #cfe3f5;
+    --font: "Trebuchet MS", "Arial Rounded MT Bold", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--sky); color: var(--ink);
+    font-family: var(--font); font-size: 18px; line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  header.hero { padding: 28px 0 8px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.15; margin: 0 0 8px; letter-spacing: .5px; }
+  .hero h1 .big-a {
+    display: inline-block; background: var(--sun); border-radius: 18px;
+    padding: 0 .3em; margin-right: .15em; transform: rotate(-3deg);
+  }
+  .hero p { margin: 0; color: var(--soft); font-size: 19px; max-width: 34em; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 10px 0; margin: 12px 0 8px; background: var(--sky);
+  }
+  .toolbar button, .toolbar a {
+    font: inherit; font-size: 16px; font-weight: 700; color: var(--ink);
+    background: #fff; border: 2px solid var(--ink); border-radius: 999px;
+    padding: 6px 16px; cursor: pointer; text-decoration: none;
+  }
+  .toolbar button[aria-pressed="true"] { background: var(--sun); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+  .guide { background: var(--card); border: 2px solid var(--ink); border-radius: 22px; padding: 22px; margin-bottom: 28px; }
+  .guide h2 { margin: 0 0 10px; font-size: 26px; }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; align-items: start; }
+  .guide p { margin: 0 0 8px; }
+  .guide ul { margin: 0; padding-left: 1.2em; }
+  .guide li { margin-bottom: 4px; }
+  .small { font-size: 15px; color: var(--soft); }
+
+  .tiles { display: flex; gap: 6px; flex-wrap: wrap; }
+  .word {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+    background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 8px 10px;
+    cursor: pointer; font: inherit; color: var(--ink);
+  }
+  .word:hover { border-color: var(--ink); }
+  .letters { display: flex; gap: 3px; }
+  .letters span {
+    min-width: 34px; height: 40px; display: grid; place-items: center;
+    font-size: 26px; font-weight: 800; border-radius: 10px; background: #eef3fa;
+  }
+  .letters span.v { background: var(--sun); }
+  .phon { display: flex; gap: 3px; font-size: 15px; color: var(--soft); }
+  .phon span { min-width: 34px; text-align: center; }
+  .phon span.v { color: var(--coral); font-weight: 700; }
+  .guide .word { cursor: default; }
+
+  .story {
+    background: var(--card); border: 2px solid var(--ink); border-radius: 24px;
+    margin: 0 0 28px; overflow: hidden; scroll-margin-top: 70px;
+  }
+  .story-head {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+    padding: 16px 20px; background: var(--sun); border-bottom: 2px solid var(--ink);
+  }
+  .num {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 22px;
+  }
+  .story-head h2 { margin: 0; font-size: 26px; line-height: 1.2; }
+  .story-head .zh-title { font-size: 17px; font-weight: 700; color: #5a4600; }
+  .scene { font-family: var(--emoji); font-size: 44px; line-height: 1; white-space: nowrap; }
+  .story-body { padding: 18px 20px 20px; }
+  .label { font-size: 15px; color: var(--soft); font-weight: 700; margin: 0 0 6px; }
+  .story-words { margin-bottom: 16px; }
+
+  .panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .panel {
+    border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px 14px;
+    display: flex; flex-direction: column; gap: 4px; background: #fbfdff;
+  }
+  .pic {
+    font-family: var(--emoji); font-size: 54px; line-height: 1.15; text-align: center;
+    background: var(--sky); border-radius: 14px; padding: 8px 4px; margin-bottom: 6px;
+  }
+  .en { font-size: 25px; font-weight: 800; line-height: 1.35; }
+  mark.a { background: var(--sun); color: var(--ink); border-radius: 6px; padding: 0 3px; }
+  .ipa { font-size: 17px; color: var(--soft); font-family: "Segoe UI", "Lucida Sans Unicode", "DejaVu Sans", Arial, sans-serif; }
+  .zh { font-size: 18px; color: var(--mint); font-weight: 700; }
+  body.hide-ipa .ipa { display: none; }
+  body.hide-zh .zh { display: none; }
+
+  .say {
+    align-self: flex-start; font: inherit; font-size: 15px; font-weight: 700;
+    background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 999px;
+    padding: 2px 12px; cursor: pointer; margin-top: 4px;
+  }
+  .say:hover { background: var(--sun); }
+  .read-all { margin-top: 14px; font-size: 17px; padding: 6px 18px; }
+
+  footer { color: var(--soft); font-size: 15px; margin-top: 8px; }
+
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .story-head { grid-template-columns: auto 1fr; }
+    .scene { grid-column: 1 / -1; font-size: 38px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 15px; }
+    .toolbar, .say { display: none; }
+    .story { break-inside: avoid; page-break-inside: avoid; }
+    .panels { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1><span class="big-a">a</span>自然拼讀 短 a 小故事</h1>
+    <p>10 篇 CVC 小故事，練習短 a 的聲音 /æ/。每句都有圖片、國際音標（IPA，英式發音）和中文翻譯。</p>
+  </header>
+
+  <nav class="toolbar" aria-label="顯示選項">
+    <button id="tIpa" aria-pressed="true" type="button">IPA 顯示中</button>
+    <button id="tZh" aria-pressed="true" type="button">中文 顯示中</button>
+    <a href="#stories">跳到故事</a>
+  </nav>
+
+  <section class="guide" aria-labelledby="gh">
+    <h2 id="gh">先學這個聲音</h2>
+    <div class="guide-grid">
+      <div>
+        <p><strong>CVC</strong> 是「子音 + 母音 + 子音」的短單字，例如 c-a-t。</p>
+        <p>短 a 的聲音是 <strong>/æ/</strong>。嘴巴張大一點，聲音又短又乾脆，介於中文的「啊」和「欸」之間。字母 a 在這些字裡都唸 /æ/，不是 “ei”。</p>
+      </div>
+      <div>
+        <p class="label">拼讀三步驟：看字母、唸每個聲音、合起來</p>
+        <div class="tiles" id="demoTiles"></div>
+        <p class="small" style="margin-top:8px">黃色是短 a。先慢慢唸 /k/ – /æ/ – /t/，再快快合起來 cat。</p>
+      </div>
+      <div>
+        <p class="label">給家長的小提醒</p>
+        <ul class="small">
+          <li>先讓孩子看字母和圖片拼讀，IPA 之後再加入。可以用上方按鈕先把 IPA 或中文收起來。</li>
+          <li>點 🔊 可以聽英式發音（需要瀏覽器支援語音，建議用 Chrome 或 Safari）。</li>
+          <li>黃色標記的字都含有 /æ/；has 和 and 不是 CVC 單字，但同樣有 /æ/。</li>
+          <li>Mum 是英式拼法，唸 /mʌm/，不是 /æ/。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main id="stories"></main>
+
+  <footer>
+    IPA 採英式發音（British English）。畫面圖片使用表情符號，列印時也可以請孩子在旁邊自己畫圖。
+  </footer>
+</div>
+
+<script>
+// ---- 單字資料：字母 與 音素 ----
+const W = {
+  cat:["c a t","k æ t"], sat:["s a t","s æ t"], mat:["m a t","m æ t"], fat:["f a t","f æ t"],
+  nap:["n a p","n æ p"], can:["c a n","k æ n"], hat:["h a t","h æ t"], dad:["d a d","d æ d"],
+  rat:["r a t","r æ t"], ran:["r a n","r æ n"], bag:["b a g","b æ ɡ"], ham:["h a m","h æ m"],
+  jam:["j a m","dʒ æ m"], van:["v a n","v æ n"], tan:["t a n","t æ n"], pam:["P a m","p æ m"],
+  dan:["D a n","d æ n"], max:["M a x","m æ ks"], map:["m a p","m æ p"], sam:["S a m","s æ m"],
+  cap:["c a p","k æ p"], bat:["b a t","b æ t"], tap:["t a p","t æ p"], jan:["J a n","dʒ æ n"],
+  fan:["f a n","f æ n"], pan:["p a n","p æ n"], tag:["T a g","t æ ɡ"], wag:["w a g","w æ ɡ"],
+  pat:["p a t","p æ t"], man:["m a n","m æ n"], sad:["s a d","s æ d"],
+  has:["h a s","h æ z"], and:["a n d","æ n d"]
+};
+
+// ---- 10 個故事 ----
+const stories = [
+ { t:"The Fat Cat", zh:"胖貓咪", scene:"🐱🧶💤",
+   words:["cat","sat","mat","fat","nap"],
+   s:[
+    {e:"A cat sat on a mat.", ipa:"/ə kæt sæt ɒn ə mæt/", zh:"一隻貓坐在墊子上。", pic:"🐱🧶"},
+    {e:"The cat is fat.", ipa:"/ðə kæt ɪz fæt/", zh:"這隻貓很胖。", pic:"🐱🍰"},
+    {e:"The fat cat can nap.", ipa:"/ðə fæt kæt kæn næp/", zh:"這隻胖貓可以小睡一下。", pic:"😴🐱💤"}
+   ]},
+ { t:"Dad’s Hat", zh:"爸爸的帽子", scene:"👨🎩😱",
+   words:["Dad","hat","mat","sat"],
+   s:[
+    {e:"Dad has a hat.", ipa:"/dæd hæz ə hæt/", zh:"爸爸有一頂帽子。", pic:"👨🎩"},
+    {e:"The hat is on the mat.", ipa:"/ðə hæt ɪz ɒn ðə mæt/", zh:"帽子在墊子上。", pic:"🎩🟫"},
+    {e:"Dad sat on the hat.", ipa:"/dæd sæt ɒn ðə hæt/", zh:"爸爸坐在帽子上。", pic:"👨⬇️🎩"},
+    {e:"Oh no, Dad!", ipa:"/əʊ nəʊ dæd/", zh:"哦不，爸爸！", pic:"😱"}
+   ]},
+ { t:"The Rat and the Bag", zh:"老鼠和袋子", scene:"🐀🎒🍖",
+   words:["rat","ran","bag","ham","jam"],
+   s:[
+    {e:"A rat ran to a bag.", ipa:"/ə ræt ræn tuː ə bæɡ/", zh:"一隻老鼠跑向一個袋子。", pic:"🐀💨🎒"},
+    {e:"The bag has ham.", ipa:"/ðə bæɡ hæz hæm/", zh:"袋子裡有火腿。", pic:"🎒🍖"},
+    {e:"The rat has the ham.", ipa:"/ðə ræt hæz ðə hæm/", zh:"老鼠拿到火腿了。", pic:"🐀🍖"},
+    {e:"Yum!", ipa:"/jʌm/", zh:"好吃！", pic:"😋"}
+   ]},
+ { t:"Pam’s Van", zh:"潘姆的小貨車", scene:"👩🚐👦",
+   words:["Pam","van","tan","Dan"],
+   s:[
+    {e:"Pam has a van.", ipa:"/pæm hæz ə væn/", zh:"潘姆有一輛小貨車。", pic:"👩🚐"},
+    {e:"The van is tan.", ipa:"/ðə væn ɪz tæn/", zh:"這輛小貨車是黃褐色的。", pic:"🚐🟫"},
+    {e:"Dan sat in the van.", ipa:"/dæn sæt ɪn ðə væn/", zh:"丹坐在車子裡。", pic:"👦🚐"},
+    {e:"Pam and Dan go!", ipa:"/pæm ænd dæn ɡəʊ/", zh:"潘姆和丹出發啦！", pic:"👩👦🚐💨"}
+   ]},
+ { t:"Max and the Map", zh:"麥克斯和地圖", scene:"🧑🗺️🎒",
+   words:["Max","map","bag","can"],
+   s:[
+    {e:"Max has a map.", ipa:"/mæks hæz ə mæp/", zh:"麥克斯有一張地圖。", pic:"🧑🗺️"},
+    {e:"Max has a bag.", ipa:"/mæks hæz ə bæɡ/", zh:"麥克斯有一個袋子。", pic:"🧑🎒"},
+    {e:"The map is in the bag.", ipa:"/ðə mæp ɪz ɪn ðə bæɡ/", zh:"地圖在袋子裡。", pic:"🗺️➡️🎒"},
+    {e:"Max can go!", ipa:"/mæks kæn ɡəʊ/", zh:"麥克斯可以出發了！", pic:"🧑🚶💨"}
+   ]},
+ { t:"Sam’s Bat", zh:"山姆的球棒", scene:"🧑🏏🧢",
+   words:["Sam","cap","bat","tap","ran"],
+   s:[
+    {e:"Sam has a cap.", ipa:"/sæm hæz ə kæp/", zh:"山姆有一頂帽子。", pic:"🧑🧢"},
+    {e:"Sam has a bat.", ipa:"/sæm hæz ə bæt/", zh:"山姆有一根球棒。", pic:"🧑🏏"},
+    {e:"Sam can bat.", ipa:"/sæm kæn bæt/", zh:"山姆會打球。", pic:"🧑🏏⚾"},
+    {e:"Tap, tap, tap!", ipa:"/tæp tæp tæp/", zh:"啪、啪、啪！", pic:"🏏🏏🏏"},
+    {e:"Sam ran!", ipa:"/sæm ræn/", zh:"山姆跑起來了！", pic:"🏃💨"}
+   ]},
+ { t:"Jan’s Fan", zh:"珍的扇子", scene:"👧🌬️👨",
+   words:["Jan","fan","can","Dad","nap"],
+   s:[
+    {e:"Jan has a fan.", ipa:"/dʒæn hæz ə fæn/", zh:"珍有一把扇子。", pic:"👧🌬️"},
+    {e:"Jan can fan Dad.", ipa:"/dʒæn kæn fæn dæd/", zh:"珍可以幫爸爸搧風。", pic:"👧💨👨"},
+    {e:"Fan, fan, fan!", ipa:"/fæn fæn fæn/", zh:"搧、搧、搧！", pic:"💨💨💨"},
+    {e:"Dad can nap.", ipa:"/dæd kæn næp/", zh:"爸爸可以小睡一下。", pic:"😴👨💤"}
+   ]},
+ { t:"Mum’s Pan", zh:"媽媽的平底鍋", scene:"👩🍳🍖",
+   words:["pan","ham","jam","Dad"],
+   s:[
+    {e:"Mum has a pan.", ipa:"/mʌm hæz ə pæn/", zh:"媽媽有一個平底鍋。", pic:"👩🍳"},
+    {e:"The ham is in the pan.", ipa:"/ðə hæm ɪz ɪn ðə pæn/", zh:"火腿在鍋子裡。", pic:"🍖🍳"},
+    {e:"Dad has jam.", ipa:"/dæd hæz dʒæm/", zh:"爸爸有果醬。", pic:"👨🍓"},
+    {e:"Yum, yum, yum!", ipa:"/jʌm jʌm jʌm/", zh:"好好吃！", pic:"😋😋😋"}
+   ]},
+ { t:"Tag Can Wag", zh:"塔格會搖尾巴", scene:"🐶👨✋",
+   words:["Tag","wag","ran","pat","Dad"],
+   s:[
+    {e:"Tag is a dog.", ipa:"/tæɡ ɪz ə dɒɡ/", zh:"塔格是一隻小狗。", pic:"🐶"},
+    {e:"Tag can wag.", ipa:"/tæɡ kæn wæɡ/", zh:"塔格會搖尾巴。", pic:"🐕↔️"},
+    {e:"Tag ran to Dad.", ipa:"/tæɡ ræn tuː dæd/", zh:"塔格跑向爸爸。", pic:"🐕💨👨"},
+    {e:"Dad can pat Tag.", ipa:"/dæd kæn pæt tæɡ/", zh:"爸爸可以拍拍塔格。", pic:"👨✋🐶"}
+   ]},
+ { t:"The Sad Man", zh:"難過的男人", scene:"😢🧢😊",
+   words:["man","sad","cap","Pam"],
+   s:[
+    {e:"A man is sad.", ipa:"/ə mæn ɪz sæd/", zh:"一個男人很難過。", pic:"🧔😢"},
+    {e:"He has no cap.", ipa:"/hiː hæz nəʊ kæp/", zh:"他沒有帽子。", pic:"🧔🚫🧢"},
+    {e:"Pam has a cap.", ipa:"/pæm hæz ə kæp/", zh:"潘姆有一頂帽子。", pic:"👩🧢"},
+    {e:"The man has the cap!", ipa:"/ðə mæn hæz ðə kæp/", zh:"男人拿到帽子了！", pic:"🧔🧢"},
+    {e:"The man is not sad.", ipa:"/ðə mæn ɪz nɒt sæd/", zh:"男人不難過了。", pic:"🧔😊"}
+   ]}
+];
+
+// ---- 小工具 ----
+const A_WORDS = new Set(Object.keys(W));
+
+function wordTile(word, clickable) {
+  const key = word.toLowerCase();
+  const [L, P] = W[key];
+  const letters = L.split(" "), ph = P.split(" ");
+  const el = document.createElement(clickable ? "button" : "div");
+  el.className = "word";
+  if (clickable) { el.type = "button"; el.setAttribute("aria-label", "聽 " + word); el.addEventListener("click", () => say(word)); }
+  const lr = document.createElement("div"); lr.className = "letters";
+  letters.forEach(l => { const s = document.createElement("span"); s.textContent = l; if (l.toLowerCase() === "a") s.className = "v"; lr.appendChild(s); });
+  const pr = document.createElement("div"); pr.className = "phon";
+  ph.forEach(p => { const s = document.createElement("span"); s.textContent = p; if (p === "æ") s.className = "v"; pr.appendChild(s); });
+  el.appendChild(lr); el.appendChild(pr);
+  return el;
+}
+
+function highlight(sentence) {
+  return sentence.replace(/[A-Za-z]+/g, w => A_WORDS.has(w.toLowerCase()) ? '<mark class="a">' + w + "</mark>" : w);
+}
+
+// ---- 發音（瀏覽器語音，英式） ----
+function say(text) {
+  if (!("speechSynthesis" in window)) { alert("這個瀏覽器不支援語音，請改用 Chrome 或 Safari。"); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB"; u.rate = 0.7;
+    const v = speechSynthesis.getVoices().find(v => v.lang === "en-GB" || v.lang === "en_GB");
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { /* 語音失敗時不影響閱讀 */ }
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+
+// ---- 頁面組裝 ----
+const demo = document.getElementById("demoTiles");
+demo.appendChild(wordTile("cat", false));
+
+const main = document.getElementById("stories");
+stories.forEach((st, i) => {
+  const art = document.createElement("article");
+  art.className = "story";
+  art.id = "story-" + (i + 1);
+  const head = document.createElement("div");
+  head.className = "story-head";
+  head.innerHTML =
+    '<div class="num" aria-hidden="true">' + (i + 1) + '</div>' +
+    '<div><h2>' + st.t + '</h2><div class="zh-title">' + st.zh + '</div></div>' +
+    '<div class="scene" aria-hidden="true">' + st.scene + '</div>';
+  art.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className = "story-body";
+
+  const wl = document.createElement("div");
+  wl.className = "story-words";
+  wl.innerHTML = '<p class="label">先練習這些字（點一下可以聽）</p>';
+  const tiles = document.createElement("div"); tiles.className = "tiles";
+  st.words.forEach(w => tiles.appendChild(wordTile(w, true)));
+  wl.appendChild(tiles);
+  body.appendChild(wl);
+
+  const panels = document.createElement("div");
+  panels.className = "panels";
+  st.s.forEach(s => {
+    const p = document.createElement("div");
+    p.className = "panel";
+    p.innerHTML =
+      '<div class="pic" aria-hidden="true">' + s.pic + '</div>' +
+      '<div class="en">' + highlight(s.e) + '</div>' +
+      '<div class="ipa">' + s.ipa + '</div>' +
+      '<div class="zh">' + s.zh + '</div>';
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "say"; b.textContent = "🔊 聽句子";
+    b.addEventListener("click", () => say(s.e));
+    p.appendChild(b);
+    panels.appendChild(p);
+  });
+  body.appendChild(panels);
+
+  const all = document.createElement("button");
+  all.type = "button"; all.className = "say read-all"; all.textContent = "🔊 聽整個故事";
+  all.addEventListener("click", () => say(st.s.map(x => x.e).join(" ")));
+  body.appendChild(all);
+
+  art.appendChild(body);
+  main.appendChild(art);
+});
+
+// ---- 顯示開關 ----
+function toggle(btnId, cls, onText, offText) {
+  const b = document.getElementById(btnId);
+  b.addEventListener("click", () => {
+    const hidden = document.body.classList.toggle(cls);
+    b.setAttribute("aria-pressed", hidden ? "false" : "true");
+    b.textContent = hidden ? offText : onText;
+  });
+}
+toggle("tIpa", "hide-ipa", "IPA 顯示中", "IPA 已隱藏");
+toggle("tZh", "hide-zh", "中文 顯示中", "中文 已隱藏");
+</script>
+</body>
+</html>
